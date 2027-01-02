@@ -14,13 +14,13 @@ paths:
 
 このファイルは `AGENTS.md §6` と対応する。新規プロジェクトを作成したら、`project-init` に従い以下を埋めること。
 
-**現状（このリポジトリは空）**: アプリのコードもテストもサンプルも無い。`README.md` と `docs/arch/architecture.md` は最小限の stub。あるのは作業規約（`AGENTS.md`・`.agent/`）、検証ゲート（`bun run check` の 9 ゲート・`bun run knip`）、Git フック、CI と Dependabot、`docs/` の枠、運用 CLI（GitHub 設定・Git レポート）、OS 判定（`scripts/setup-env.ts`）。
+**現状（このリポジトリは空）**: アプリのコードもテストもサンプルも無い。`README.md` と `docs/arch/architecture.md` は最小限の stub。あるのは作業規約（`AGENTS.md`・`.agent/`）、検証ゲート（`bun run check` の 10 ゲート・`bun run knip`）、Git フック、CI と Dependabot、`docs/` の枠、運用 CLI（GitHub 設定・Git レポート）、OS 判定（`scripts/setup-env.ts`）。
 
 ## 1. 環境・ツールチェーン（§6.1相当）
 
 - 使用言語・ランタイムとバージョン（このテンプレートの既定は Bun と TypeScript。変えるなら理由と検証方法を書く）
 - 依存管理の方法と固定方針（ロックファイルの扱い）
-- 検証コマンド一覧（現状は `bun run check` の 9 ゲートと `bun run knip`。テストは無い。追加したら `AGENTS.md §6.1` と一致させる）
+- 検証コマンド一覧（現状は `bun run check` の 10 ゲートと `bun run knip`。テストは無い。追加したら `AGENTS.md §6.1` と一致させる）
 
 ## 2. サンドボックス制約（§6.2相当）
 

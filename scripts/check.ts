@@ -6,6 +6,7 @@ import { checkIndex } from "./check-index.ts"
 import { checkLanguage } from "./check-language.ts"
 import { checkMermaid } from "./check-mermaid.ts"
 import { checkShell } from "./check-shell.ts"
+import { checkCleanup } from "./cleanup-template.ts"
 
 export type Gate = [name: string, run: () => number]
 /** 検証の正本。順序は表示どおりで、失敗した所で止める。 */
@@ -15,6 +16,7 @@ export const gates: Gate[] = [
   ["日本語・英語ゲート", () => checkLanguage()],
   ["AGENTS.md", checkAgents],
   ["入口整合", () => checkIndex()],
+  ["作者の痕跡", checkCleanup],
   ["POSIX sh", () => checkShell()],
   ["関数長", () => checkFunctionLength()],
   ["Biome", () => spawnSync("bun", ["x", "biome", "check", "."], { stdio: "inherit" }).status ?? 1],

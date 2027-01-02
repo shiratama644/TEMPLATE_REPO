@@ -21,7 +21,7 @@ git log -5 --oneline
 
 [`../skills/index.md`](../skills/index.md) の「読み方ガイド」で**該当スキルだけ**を読む。
 - 全スキルを常に読まない（コンテキスト浪費）。
-- テンプレートのプレースホルダが残っている（`README.md` が `TEMPLATE_REPO`、`AGENTS.md §6.1` が未記入、`project-overview` がテンプレート説明のまま）→ 先に `bun run init -- --dry-run`（`bun run setup --init-only --dry-run`）で痕跡を確認し、[`project-init/SKILL.md`](../skills/project-init/SKILL.md) の手順で答えを集めて TUI に渡す。承認前にファイルを手で書き換えない。
+- テンプレートのプレースホルダが残っている（README がテンプレート名のまま、`AGENTS.md §6.1` が未記入、`project-overview` がテンプレート説明のまま）→ 先に `bun run cleanup`（ドライラン）で痕跡を確認し、[`project-init/SKILL.md`](../skills/project-init/SKILL.md) の手順で答えを集める。承認前にファイルを手で書き換えない。初期設定の最後に自動除去する。
 - 初回/全体把握が必要な時だけ `project-overview/SKILL.md` を読む（公式準拠のディレクトリ形式）。実プロジェクトへ合わせる初期設定は `project-init`。
 - 例: 環境トラブル → `sandbox-constraints/SKILL.md`、ドキュメント編集 → `docs-maintenance/SKILL.md`
 - ルールは `rules/` を参照。`paths` フロントマターで発火条件を絞っているため、該当ファイル編集時のみ自動で読まれる。
