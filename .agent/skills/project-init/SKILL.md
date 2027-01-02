@@ -1,6 +1,6 @@
 ---
 name: project-init
-description: テンプレートから作った新規リポジトリの初回、AGENTS.md §6 がプレースホルダのまま、README が TEMPLATE_REPO のまま、project-overview がテンプレート説明のまま、または「初期設定して」「プロジェクトに合わせて」と依頼されたときに使う。Use when bootstrapping a new project from this template before any feature work.
+description: テンプレートから作った新規リポジトリの初回、AGENTS.md §6 がプレースホルダのまま、README がテンプレート名のまま、project-overview がテンプレート説明のまま、または「初期設定して」「プロジェクトに合わせて」と依頼されたときに使う。Use when bootstrapping a new project from this template before any feature work.
 ---
 
 # Project Init — 新規プロジェクトの初期設定
@@ -9,16 +9,16 @@ description: テンプレートから作った新規リポジトリの初回、A
 > 流れは **事実確認 → 要件確定 → 計画承認 → 実行 → 検証**。混ぜない。
 > 製品機能は実装しない。
 
-**書き換えは Agent が直接行う**: 初期化の CLI も対話 UI も無い。対象は `README.md`（今は最小限の stub）・`LICENSE`（著作権者名）・`package.json`（`name` / `description`）・`AGENTS.md §6`・`docs/`（`README` / `task-list` / `arch/` / `ops/` / `planning/_TEMPLATE`）・`.agent/skills/project-overview/SKILL.md`・`.agent/rules/project-template.md`・`.github/SECURITY.md`。役割は (1) 下のワークフローで答え（目的・対象・非目標・制約）を集め、(2) 計画に「どのファイルへ何を書くか」を出して承認を取り、(3) 書いたあと `bun run check`（9 ゲート）と `bun run knip` を通し、`git diff` で変更範囲が計画どおりか確認すること。**存在しないコマンドやパスを書かない**（このテンプレートに `bun run test` は無い）。
+**書き換えは Agent が直接行う**: 初期化の対話 UI も生成 CLI も無い。対象は `README.md`（今は最小限の stub）・`LICENSE`（著作権者名）・`package.json`（`name` / `description`）・`AGENTS.md §6`・`docs/`（`README` / `task-list` / `arch/` / `ops/` / `planning/_TEMPLATE`）・`.agent/skills/project-overview/SKILL.md`・`.agent/rules/project-template.md`・`.github/SECURITY.md`。役割は (1) 下のワークフローで答え（目的・対象・非目標・制約）を集め、(2) 計画に「どのファイルへ何を書くか」と痕跡除去の範囲を出して承認を取り、(3) 書いたあと `bun run cleanup`（ドライラン）で対象を確認し、承認済みなら `bun run cleanup --apply` を実行して `bun run cleanup --check`・`bun run check`（10 ゲート）・`bun run knip` を通し、`git diff` で変更範囲が計画どおりか確認すること。**存在しないコマンドやパスを書かない**（このテンプレートに `bun run test` は無い）。
 
-**このテンプレートは空**: アプリのコード・テスト・サンプルは同梱しない。残っているのは作業規約（`AGENTS.md`・`.agent/`）、検証ゲート（`bun run check` の 9 ゲートと `bun run knip`）、Git フック（`.githooks/`・`bun run hooks:install`）、CI と Dependabot（`.github/`）、`docs/` の枠、運用 CLI（`bun run github:settings`・`bun run git:report`）、OS とパッケージマネージャの判定（`scripts/setup-env.ts`）だけ。**何かを削除・追加したら手で追随させる**: `package.json`（scripts と依存）・`scripts/check.ts`（ゲート）・`.github/workflows/ci.yml`（step）・`Makefile`（ターゲットと `.PHONY:`）・`.agent/skills/index.md` と `.agent/rules/index.md`（入口整合ゲートが見る）・`bun.lock`（`bun install` で更新）。
+**このテンプレートは空**: アプリのコード・テスト・サンプルは同梱しない。残っているのは作業規約（`AGENTS.md`・`.agent/`）、検証ゲート（`bun run check` の 10 ゲートと `bun run knip`）、Git フック（`.githooks/`・`bun run hooks:install`）、CI と Dependabot（`.github/`）、`docs/` の枠、運用 CLI（`bun run github:settings`・`bun run git:report`・`bun run cleanup`）、OS とパッケージマネージャの判定（`scripts/setup-env.ts`）だけ。**何かを削除・追加したら手で追随させる**: `package.json`（scripts と依存）・`scripts/check.ts`（ゲート）・`.github/workflows/ci.yml`（step）・`Makefile`（ターゲットと `.PHONY:`）・`.agent/skills/index.md` と `.agent/rules/index.md`（入口整合ゲートが見る）・`bun.lock`（`bun install` で更新）。
 
-**作者の痕跡は手で除く**: リポジトリ名と所有者（`TEMPLATE_REPO`・`shiratama644`）・`LICENSE` の著作権者名・かっこ書きの「例」で始まるプレースホルダ・`20XX-XX-XX 実測` の形の日付ノート・外部ブログへの出典リンク。探すときは `bash` で `grep -rn "TEMPLATE_REPO" README.md AGENTS.md docs .agent` のように対象を絞る（初期化 CLI がしていた検査は無い）。`docs/ops/index.md` にある運用の事実（Dependabot・OSV・ruleset・フックの挙動）は痕跡ではないので残す。
+**作者の痕跡は Phase 5 で自動除去する**: `bun run cleanup` は既定でドライラン、`--apply` でテキストの置換・プレースホルダ行の除去を行う。ファイルやディレクトリは削除しない。テンプレート本体ではガードで拒否し、`--force` で上書きできる。除去対象はリポジトリ名・所有者・著作権者名・行頭のプレースホルダ・日付のプレースホルダ・外部ブログの出典リンク。`docs/ops/index.md` にある運用の事実（Dependabot・OSV・ruleset・フックの挙動）は痕跡ではないので残す。
 
 ## いつ使うか
 
 - GitHub の「Use this template」直後の最初のセッション
-- `AGENTS.md §6.1` が例示のまま、`README.md` が `TEMPLATE_REPO` のまま
+- `AGENTS.md §6.1` が例示のまま、`README.md` がテンプレート名のまま
 - `.agent/skills/project-overview/SKILL.md` がテンプレートの説明のまま
 - ユーザーが「初期設定して」「プロジェクトに合わせて書き換え」と依頼したとき
 
@@ -284,9 +284,9 @@ flowchart TD
 
 | 確認 | 未初期化の目安 |
 | :--- | :--- |
-| `README.md` 先頭 | `# TEMPLATE_REPO` のまま |
-| 作者の痕跡 | `bash` の `grep -rn "TEMPLATE_REPO" README.md AGENTS.md docs .agent` が見つかる（0 件なら初期化済み） |
-| `AGENTS.md §6.1` | 「（例）」や空の検証コマンド |
+| `README.md` 先頭 | テンプレート名の見出しのまま |
+| 作者の痕跡 | `bun run cleanup` のドライランで対象が見つかる（0 件なら初期化済み） |
+| `AGENTS.md §6.1` | 未記入のプレースホルダや空の検証コマンド |
 | `project-overview/SKILL.md` | 「汎用エージェント作業テンプレート」 |
 | `docs/planning/INIT_PLAN.md` | 無い |
 
@@ -443,7 +443,7 @@ flowchart TD
 
 順:
 
-次の表は初期化で内容が変わるファイルの一覧です。**Agent がこの順で書く**（CLI は無い）。1 ファイルずつ書き、最後にまとめて検証する。
+次の表は初期化で内容が変わるファイルの一覧です。**Agent がこの順で書く**（文書書き換えの CLI は無い）。1 ファイルずつ書き、最後にまとめて検証する。
 
 | 順 | ファイル | 書くこと |
 | ---: | :--- | :--- |
@@ -459,7 +459,7 @@ flowchart TD
 | 10 | `package.json` の検証・セットアップ設定 | §6.1 に書いたときだけ |
 | 11 | `.agent/skills/` の削除 | 計画で承認されたものだけ。`index.md` も同じ変更 |
 
-`docs/examples/` のような存在しないパスを新たに書かない。
+`docs/examples/` のような存在しないパスを新たに書かない。痕跡除去も計画の許可リストに含め、Phase 5 のドライランで表示された変更ファイルが許可リスト外なら、`--apply` を実行せず計画を修正して再承認する。
 
 ファイルを追加・削除した場合は、冒頭の「手で追随させる」一覧を同じ変更で更新してください。入口整合ゲート（`bun run index`）は `.agent/skills/index.md` と `.agent/rules/index.md` のずれを検出し、内部リンクゲート（`bun run links`）は存在しないパスへのリンクを検出します。
 
@@ -468,11 +468,13 @@ flowchart TD
 ### 5. 検証・記録・停止
 
 1. [`docs-maintenance`](../docs-maintenance/SKILL.md)。内部リンクは `bash`、外部 URL は `fetch_page`。
-2. `bun run check`（9 ゲート）と `bun run knip`。未記録のコマンドは捏造しない。ゲートを削除した派生先では、残っているコマンドだけで検証し、消えたコマンドを報告に書かない。
-3. `docs/task-list.md` を証拠つきで更新。
-4. `.agent/hooks/log-task.md`。
-5. 検証 PASS なら commit し、セッション固定ブランチへ push。
-6. `AGENTS.md §7.2` で報告し、**停止する。**
+2. `bun run cleanup`（ドライラン）で変更対象を確認する。変更ファイルが承認済み計画の許可リスト外なら適用せず、計画を修正して再承認する。
+3. 前の確認を経た承認済み範囲で、`bun run cleanup --apply` を自動実行する。単体実行の既定はドライランで、この承認後の `--apply` だけが実削除・置換を行う。ファイルやディレクトリは削除しない。`INIT_PLAN.md`・`INIT_STATE.md` は計画ハッシュと作業記憶を守るため除去対象外とする。
+4. `bun run cleanup --check`、`bun run check`（10 ゲート）、`bun run knip` を実行する。未記録のコマンドは捏造しない。ゲートを削除した派生先では、残っているコマンドだけで検証し、消えたコマンドを報告に書かない。
+5. `docs/task-list.md` を証拠つきで更新。
+6. `.agent/hooks/log-task.md`。
+7. 検証 PASS なら commit し、セッション固定ブランチへ push。
+8. `AGENTS.md §7.2` で報告し、**停止する。**
 
 ## 完了条件
 
@@ -483,8 +485,8 @@ flowchart TD
 - [ ] `INIT_PLAN.md` があり、`INIT_STATE.approved` が true、`plan_hash` が一致
 - [ ] 変更ファイルが許可リストと一致し、snapshots から未承認の変化が無い
 - [ ] `AGENTS.md` の汎用節が無関係に変わっていない
-- [ ] `bun run check`（9 ゲート）と `bun run knip` が PASS
-- [ ] 作者の痕跡（リポジトリ名・著作権者名・日付ノート・出典リンク）が残っていない
+- [ ] `bun run cleanup --check`、`bun run check`（10 ゲート）、`bun run knip` が PASS
+- [ ] 承認記録を除き、作者の痕跡（リポジトリ名・著作権者名・日付ノート・出典リンク）が残っていない
 - [ ] 製品機能は実装していない
 
 ## よくある失敗

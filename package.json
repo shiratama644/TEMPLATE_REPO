@@ -6,6 +6,7 @@
   "packageManager": "bun@1.4.4",
   "scripts": {
     "check": "bun scripts/check.ts",
+    "cleanup": "bun scripts/cleanup-template.ts",
     "links": "bun scripts/check-doc-links.ts",
     "mermaid": "bun scripts/check-mermaid.ts",
     "lang": "bun scripts/check-language.ts",

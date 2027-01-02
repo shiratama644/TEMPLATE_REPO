@@ -25,14 +25,14 @@ description: このリポジトリの全体像（目的・構成・ドキュメ�
 | `.agent/` | Agent 設定（rules / skills / hooks / agents など） |
 | `docs/` | ドキュメント一式。`task-list.md`（進捗の正本）・`arch/`（仕様）・`planning/`（計画）・`research/`（調査）・`audit/`（監査）・`ops/`（運用） |
 | `README.md` | 最小限の stub（テンプレート利用時に書き換える） |
-| `scripts/` | 検証ゲート（`bun run check` の 9 本）・コミットメッセージ検査・Git フック導入・OS 判定・GitHub 設定と Git レポートの CLI |
+| `scripts/` | 検証ゲート（`bun run check` の 10 本）・コミットメッセージ検査・Git フック導入・OS 判定・GitHub 設定と Git レポートの CLI・痕跡除去の CLI |
 | `.githooks/` | `pre-commit`（`bun run check`）と `commit-msg`（言語・形式）。既存フックは連鎖実行 |
 | `.github/` | CI（check・gitleaks・actionlint/zizmor・OSV）・依存レビュー・Dependabot |
 | `Makefile` | `make check` などの互換入口（中身は `bun run`） |
 | `package.json` / `bun.lock` | Bun の依存とコマンドの正本 |
 | `LICENSE` | ライセンス |
 
-検証と CLI には Bun と TypeScript を使います（`bun run check` の 9 ゲートと `bun run knip`）。**アプリのコード・テスト・サンプルは同梱しません**。プロジェクト固有の設定と技術選定は初期設定で追加します（[`tech-stack`](../tech-stack/SKILL.md) 参照）。
+検証と CLI には Bun と TypeScript を使います（`bun run check` の 10 ゲートと `bun run knip`）。**アプリのコード・テスト・サンプルは同梱しません**。プロジェクト固有の設定と技術選定は初期設定で追加します（[`tech-stack`](../tech-stack/SKILL.md) 参照）。
 
 ## ドキュメント構成
 
@@ -62,5 +62,5 @@ docs/
 - スキル: `.agent/skills/`（ノウハウ・手順）
 - フック: `.agent/hooks/`（トリガー別の定型手順）
 - 記録: `docs/task-list.md`（進捗・証拠）と `docs/adr/`（判断）
-- 検証: `bun run check`（9 ゲート）と `bun run knip`。個別には `bun run links` / `mermaid` / `agents` / `lang` / `index` / `shell` / `length`
+- 検証: `bun run check`（10 ゲート）と `bun run knip`。個別には `bun run links` / `mermaid` / `agents` / `lang` / `index` / `shell` / `length` / `cleanup`
 - 運用: `docs/ops/index.md`（CI・Dependabot・GitHub 設定・Git フック）

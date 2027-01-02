@@ -1,6 +1,6 @@
 # Bun が唯一の依存・検証入口。互換用 make ターゲットは bun run を呼ぶ。
 .DEFAULT_GOAL := help
-.PHONY: help hooks github-settings check links mermaid agents index shell length lang
+.PHONY: help hooks github-settings check cleanup links mermaid agents index shell length lang
 BUN ?= bun
 help: ## 利用可能なターゲットを表示
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-8s %s\n", $$1, $$2}'
@@ -10,6 +10,8 @@ github-settings: ## GitHub の repository 設定を gh で一括設定（dry-run
 	$(BUN) run github:settings
 check: ## Bun の全検証（CI と同じ入口）
 	$(BUN) run check
+cleanup: ## テンプレートの痕跡を除去（ドライラン。--apply で実行）
+	$(BUN) run cleanup
 links: ## Markdown 内部リンク
 	$(BUN) run links
 mermaid: ## Mermaid 宣言
